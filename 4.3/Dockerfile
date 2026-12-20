@@ -3,7 +3,7 @@
 #   https://github.com/qbittorrent/qBittorrent/wiki/Running-qBittorrent-without-X-server#compile-from-source---how-to-disable-qbittorrents-gui
 #   https://discourse.osmc.tv/t/howto-update-compile-qbittorrent-nox/19726/3
 
-FROM emmercm/libtorrent:1.2@sha256:88fd8301ffa8d83a656a82f2d3037d2e46a34fcdba22b09907afe19dad25a50c AS build
+FROM emmercm/libtorrent:1.2@sha256:dbd284ac88dd49238bd6a08833a5a591944fe716823c77da0f6e6c62e2d7cfae AS build
 
 ARG VERSION=4.3.[0-9]\\+
 
@@ -39,7 +39,7 @@ RUN cd qBittorrent && \
 # Staged alongside the build output so the final stage needs only one COPY
 COPY entrypoint.sh qBittorrent.conf /staging/
 
-FROM emmercm/libtorrent:1.2@sha256:88fd8301ffa8d83a656a82f2d3037d2e46a34fcdba22b09907afe19dad25a50c
+FROM emmercm/libtorrent:1.2@sha256:dbd284ac88dd49238bd6a08833a5a591944fe716823c77da0f6e6c62e2d7cfae
 
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 
