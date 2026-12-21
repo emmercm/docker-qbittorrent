@@ -2,7 +2,7 @@
 #   https://github.com/qbittorrent/qBittorrent/wiki/Compilation-Alpine-Linux
 #   https://github.com/qbittorrent/qBittorrent/wiki/Compilation-with-CMake-common-information
 
-FROM emmercm/libtorrent:2.0@sha256:62ff06d8a21131fbc1eb3ba7f51cb90d86d4b67d86adb55eef9c307fc2617592 AS build
+FROM emmercm/libtorrent:2.0@sha256:15ac423e6a2b2768e545e90cfd114e51126982b863781a6e6d2c257bacf43c3d AS build
 
 ARG VERSION=5.2.[0-9]\\+
 
@@ -71,7 +71,7 @@ RUN cd qBittorrent && \
 # Staged alongside the build output so the final stage needs only one COPY
 COPY entrypoint.sh qBittorrent.conf /staging/
 
-FROM emmercm/libtorrent:2.0@sha256:62ff06d8a21131fbc1eb3ba7f51cb90d86d4b67d86adb55eef9c307fc2617592
+FROM emmercm/libtorrent:2.0@sha256:15ac423e6a2b2768e545e90cfd114e51126982b863781a6e6d2c257bacf43c3d
 
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 
